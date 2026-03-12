@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>EKS Demo App</title>
+</head>
+
+<body>
+
+<h1>Frontend running on EKS</h1>
+
+<button onclick="callAPI()">Call Backend</button>
+
+<p id="response"></p>
+
+<script>
+function callAPI() {
+ fetch("/api")
+ .then(res => res.json())
+ .then(data => {
+   document.getElementById("response").innerHTML =
+   JSON.stringify(data);
+ });
+}
+</script>
+
+</body>
+</html>
